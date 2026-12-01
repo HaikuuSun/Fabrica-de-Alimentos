@@ -4,7 +4,7 @@ Aplicación en Python que administra y simula la producción de una pequeña fá
 productos, lotes, cálculo de ingredientes, estados de producción, notificaciones, proveedores,
 historial y estadísticas. Interfaz Gradio + CSS, persistencia SQLite y seis patrones de diseño GoF.
 
-Proyecto final de Ingeniería de Software. Productos iniciales: Galletas de avena, Salsa de tomate y Yogur natural.
+Proyecto final de Patrones de diseño. Productos iniciales: Galletas de avena, Salsa de tomate y Yogur natural.
 
 ## Estructura del repositorio
 
@@ -29,8 +29,6 @@ Proyecto final de Ingeniería de Software. Productos iniciales: Galletas de aven
     ├── tests/                         68 pruebas (unittest, compatibles con pytest)
     └── docs/
         ├── uml/                       12 diagramas UML (.mmd fuente Mermaid + .png)
-        ├── Presentacion_Fabrica_Alimentos.pptx
-        └── GUION_Y_PREGUNTAS.md       Guion por diapositiva y preguntas del docente
 
 ## Instalación y ejecución
 
@@ -64,19 +62,3 @@ del proyecto o la clonación del repositorio.
 68 pruebas en `tests/`: productos, Prototype, Factory Method, Strategy, Observer, Adapter, Facade,
 persistencia, controlador de la interfaz y requisitos no funcionales (rendimiento, integridad,
 inyección SQL, mantenibilidad). Incluyen casos positivos y negativos.
-
-## Publicar en GitHub
-
-    git init
-    git add .
-    git commit -m "Proyecto final: fábrica de alimentos"
-    git branch -M main
-    # Cree un repositorio vacío en github.com (botón New) y copie la URL que GitHub le muestre:
-    git remote add origin <URL-DE-SU-REPOSITORIO>
-    git push -u origin main
-
-Después reemplace `TU_USUARIO/TU_REPO` en la celda 2 del notebook (opción B) por la ruta real.
-
-## Créditos
-
-Fotografías de la interfaz: Unsplash (Licencia Unsplash); autores en `fabrica/assets.py`.
