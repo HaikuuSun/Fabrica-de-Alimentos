@@ -1,0 +1,20 @@
+flowchart TB
+  subgraph UI["Capa de presentacion"]
+    APP["app.py (Gradio + CSS)"] --> PC["PanelController (ui_logic.py)"]
+  end
+  subgraph NEG["Capa de negocio"]
+    FAC["FabricaFacade (Facade)"]
+    PRO["RegistroPrototipos (Prototype)"]
+    CRE["CreadorProducto (Factory Method)"]
+    CAL["CalculadoraProduccion (Strategy)"]
+    OBS["Observadores (Observer)"]
+    ADA["Adaptadores de proveedor (Adapter)"]
+    DOM["Dominio: Producto, Ingrediente, Lote"]
+  end
+  subgraph DAT["Capa de datos"]
+    REP["Repositorio (database.py)"] --> DB[("SQLite fabrica.db")]
+  end
+  PC --> FAC
+  FAC --> PRO & CRE & CAL & OBS & ADA & DOM
+  FAC --> REP
+  OBS -. persistencia .-> REP

@@ -1,0 +1,52 @@
+classDiagram
+  class Ingrediente {
+    +str nombre
+    +float cantidad
+    +str unidad
+    +validar()
+  }
+  class Producto {
+    +int id
+    +str nombre
+    +str categoria
+    +int rendimiento_base
+    +str unidad_salida
+    +float merma_pct
+    +validar()
+    +clone(cambios) Producto
+  }
+  class Sujeto {
+    -List observadores
+    +suscribir(o)
+    +desuscribir(o)
+    +notificar(evento)
+  }
+  class Lote {
+    +int id
+    +str codigo
+    +int cantidad
+    +str estrategia
+    +EstadoLote estado
+    +cambiar_estado(nuevo)
+  }
+  class EstadoLote {
+    <<enumeration>>
+    PLANIFICADO
+    EN_PRODUCCION
+    EN_CONTROL_CALIDAD
+    FINALIZADO
+    CANCELADO
+  }
+  class ValidationError {
+    <<exception>>
+  }
+  class TransicionInvalida {
+    <<exception>>
+  }
+  Producto "1" *-- "1..*" Ingrediente : receta
+  Lote "*" --> "1" Producto
+  Lote "1" *-- "*" Ingrediente : requeridos
+  Lote --|> Sujeto
+  Lote --> EstadoLote
+  ValidationError ..> Producto : lanza
+  TransicionInvalida ..> Lote : lanza

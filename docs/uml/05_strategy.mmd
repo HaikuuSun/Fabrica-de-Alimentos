@@ -1,0 +1,26 @@
+classDiagram
+  class EstrategiaCalculo {
+    <<abstract>>
+    +str nombre
+    +factor(producto, cantidad)* float
+    +calcular(producto, cantidad) List
+  }
+  class CalculoProporcional {
+    +factor()
+  }
+  class CalculoConMerma {
+    +factor()
+  }
+  class CalculoPorTandas {
+    +factor()
+  }
+  class CalculadoraProduccion {
+    -EstrategiaCalculo estrategia
+    +por_nombre(nombre)$ CalculadoraProduccion
+    +cambiar_estrategia(e)
+    +calcular(producto, cantidad) List
+  }
+  EstrategiaCalculo <|-- CalculoProporcional
+  EstrategiaCalculo <|-- CalculoConMerma
+  EstrategiaCalculo <|-- CalculoPorTandas
+  CalculadoraProduccion o--> EstrategiaCalculo : contexto

@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor U as Jefe de produccion
+  participant UI as PanelController
+  participant F as FabricaFacade
+  participant C as CalculadoraProduccion
+  participant R as Repositorio
+  participant L as Lote
+  participant O as Observadores
+  U->>UI: producto, cantidad, estrategia
+  UI->>F: crear_lote()
+  F->>R: obtener_producto()
+  F->>C: por_nombre(estrategia).calcular()
+  C-->>F: ingredientes requeridos
+  F->>R: guardar_lote() (estado planificado)
+  F-->>UI: lote L-NNNN
+  U->>UI: Iniciar produccion
+  UI->>F: iniciar_produccion(codigo)
+  F->>L: cambiar_estado(en_produccion)
+  L->>O: notificar(evento)
+  O->>R: registrar_cambio_estado()
+  U->>UI: Enviar a calidad y Finalizar(producida)
+  UI->>F: finalizar_produccion()
+  F->>L: cambiar_estado(finalizado)
+  L->>O: notificar(evento)
+  F->>R: registrar_produccion()
+  UI->>F: estadisticas() / historial()
+  F-->>UI: resultados

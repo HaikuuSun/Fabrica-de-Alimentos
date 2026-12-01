@@ -1,0 +1,25 @@
+classDiagram
+  class CreadorProducto {
+    <<abstract>>
+    +crear_producto()* Producto
+    +producto_validado() Producto
+  }
+  class CreadorGalletasAvena {
+    +crear_producto() Producto
+  }
+  class CreadorSalsaTomate {
+    +crear_producto() Producto
+  }
+  class CreadorYogurNatural {
+    +crear_producto() Producto
+  }
+  class Producto
+  class obtener_creador {
+    <<funcion>>
+    CREADORES dict
+  }
+  CreadorProducto <|-- CreadorGalletasAvena
+  CreadorProducto <|-- CreadorSalsaTomate
+  CreadorProducto <|-- CreadorYogurNatural
+  CreadorProducto ..> Producto : crea
+  obtener_creador ..> CreadorProducto : instancia

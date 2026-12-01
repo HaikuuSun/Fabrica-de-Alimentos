@@ -1,0 +1,31 @@
+classDiagram
+  class ProveedorInsumos {
+    <<abstract Target>>
+    +obtener_insumos()* List
+  }
+  class Insumo {
+    <<frozen dataclass>>
+    +nombre
+    +cantidad
+    +unidad
+    +precio_unitario
+  }
+  class AdaptadorProveedorJSON {
+    +obtener_insumos() List
+  }
+  class AdaptadorProveedorCSV {
+    +obtener_insumos() List
+  }
+  class ProveedorJSONExterno {
+    <<Adaptee>>
+    +leer() dict
+  }
+  class ProveedorCSVExterno {
+    <<Adaptee>>
+    +filas() List
+  }
+  ProveedorInsumos <|-- AdaptadorProveedorJSON
+  ProveedorInsumos <|-- AdaptadorProveedorCSV
+  AdaptadorProveedorJSON --> ProveedorJSONExterno : adapta
+  AdaptadorProveedorCSV --> ProveedorCSVExterno : adapta
+  ProveedorInsumos ..> Insumo : entrega

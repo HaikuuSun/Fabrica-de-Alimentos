@@ -1,0 +1,56 @@
+erDiagram
+  productos ||--|{ ingredientes : "tiene (CASCADE)"
+  productos ||--o{ lotes : "se fabrica en (RESTRICT)"
+  lotes ||--|{ lote_ingredientes : "requiere (CASCADE)"
+  lotes ||--|{ historial_estados : "registra (CASCADE)"
+  lotes ||--o| registros_produccion : "cierra con (CASCADE)"
+  productos {
+    int id PK
+    text nombre UK
+    text categoria
+    int rendimiento_base
+    text unidad_salida
+    real merma_pct
+  }
+  ingredientes {
+    int id PK
+    int producto_id FK
+    text nombre
+    real cantidad
+    text unidad
+  }
+  lotes {
+    int id PK
+    text codigo UK
+    int producto_id FK
+    int cantidad
+    text estrategia
+    text estado
+    text creado_en
+  }
+  lote_ingredientes {
+    int id PK
+    int lote_id FK
+    text nombre
+    real cantidad
+    text unidad
+  }
+  historial_estados {
+    int id PK
+    int lote_id FK
+    text estado_anterior
+    text estado_nuevo
+    text fecha
+  }
+  registros_produccion {
+    int id PK
+    int lote_id FK
+    int cantidad_producida
+    text fecha
+    text observaciones
+  }
+  inventario_insumos {
+    text nombre PK
+    real cantidad
+    text unidad
+  }

@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> planificado : crear_lote
+  planificado --> en_produccion : iniciar
+  planificado --> cancelado : cancelar
+  en_produccion --> en_control_calidad : enviar a calidad
+  en_produccion --> cancelado : cancelar
+  en_control_calidad --> finalizado : finalizar (cantidad producida)
+  en_control_calidad --> en_produccion : devolver a produccion
+  finalizado --> [*]
+  cancelado --> [*]

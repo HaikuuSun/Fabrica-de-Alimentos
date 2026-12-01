@@ -1,0 +1,14 @@
+flowchart LR
+  JP[/Jefe de produccion/]
+  SC[/Supervisor de calidad/]
+  EB[/Encargado de bodega/]
+  GP[/Gerente de planta/]
+  JP --> U1([HU-01 Consultar catalogo])
+  JP --> U2([HU-02 Registrar producto])
+  JP --> U3([HU-03 Clonar y personalizar])
+  JP --> U4([HU-04 Planificar lote])
+  JP --> U5([HU-05 Gestionar estado])
+  SC --> U5
+  SC --> U6([HU-06 Recibir notificaciones])
+  EB --> U7([HU-07 Importar insumos])
+  GP --> U8([HU-08 Historial y estadisticas])

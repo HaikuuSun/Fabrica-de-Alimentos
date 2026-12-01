@@ -1,0 +1,16 @@
+classDiagram
+  class Producto {
+    +clone(cambios) Producto
+    +validar()
+  }
+  class RegistroPrototipos {
+    -Dict prototipos
+    +registrar(clave, producto)
+    +clonar(clave, cambios) Producto
+    +claves() List
+  }
+  class FabricaFacade {
+    +clonar_producto(base, nuevo_nombre, cambios) Producto
+  }
+  FabricaFacade --> RegistroPrototipos : usa
+  RegistroPrototipos o-- Producto : guarda copia (deepcopy)

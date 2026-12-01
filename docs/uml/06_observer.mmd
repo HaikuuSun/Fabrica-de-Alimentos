@@ -1,0 +1,41 @@
+classDiagram
+  class Observador {
+    <<abstract>>
+    +actualizar(evento)*
+  }
+  class Sujeto {
+    +suscribir(o)
+    +desuscribir(o)
+    +notificar(evento)
+  }
+  class Lote {
+    +cambiar_estado(nuevo)
+  }
+  class EventoCambioEstado {
+    <<frozen dataclass>>
+    +codigo_lote
+    +estado_anterior
+    +estado_nuevo
+    +fecha
+  }
+  class ObservadorConsola {
+    +List mensajes
+    +actualizar(evento)
+  }
+  class ObservadorAlertas {
+    +List alertas
+    +actualizar(evento)
+  }
+  class ObservadorPersistencia {
+    +actualizar(evento)
+  }
+  class Repositorio {
+    +registrar_cambio_estado(evento)
+  }
+  Sujeto <|-- Lote
+  Sujeto o--> Observador : observadores
+  Observador <|-- ObservadorConsola
+  Observador <|-- ObservadorAlertas
+  Observador <|-- ObservadorPersistencia
+  Sujeto ..> EventoCambioEstado : emite
+  ObservadorPersistencia --> Repositorio

@@ -1,0 +1,31 @@
+classDiagram
+  class FabricaFacade {
+    +registrar_producto()
+    +clonar_producto()
+    +crear_lote()
+    +iniciar_produccion()
+    +enviar_a_control_calidad()
+    +finalizar_produccion()
+    +cancelar_lote()
+    +importar_insumos()
+    +stock_faltante()
+    +historial()
+    +estadisticas()
+    +ejecutar_flujo_demo()
+  }
+  class PanelController
+  class Repositorio
+  class RegistroPrototipos
+  class CalculadoraProduccion
+  class ObservadorConsola
+  class ObservadorAlertas
+  class ObservadorPersistencia
+  class ProveedorInsumos
+  PanelController --> FabricaFacade : cliente
+  FabricaFacade --> Repositorio
+  FabricaFacade --> RegistroPrototipos
+  FabricaFacade --> CalculadoraProduccion
+  FabricaFacade --> ObservadorConsola
+  FabricaFacade --> ObservadorAlertas
+  FabricaFacade --> ObservadorPersistencia
+  FabricaFacade --> ProveedorInsumos
