@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+fabrica.db
+*.db
+.ipynb_checkpoints/
+.venv/
